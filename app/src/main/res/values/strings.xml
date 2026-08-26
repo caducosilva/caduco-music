@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Caduco Music</string>
+    <string name="play_all_shuffle">Tocar Tudo no Aleatório</string>
+    <string name="all_songs">Todas as Músicas</string>
+    <string name="delete_song">Excluir Música</string>
+    <string name="delete_song_confirm">Deseja excluir permanentemente esta música do armazenamento?</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Excluir</string>
+    <string name="share">Compartilhar</string>
+    <string name="dlna_cast">Transmitir DLNA / TV</string>
+    <string name="lyrics">Letras</string>
+    <string name="save_lyrics">Salvar Letra</string>
+    <string name="save_lyrics_prompt">Deseja salvar o texto copiado como a letra desta música?</string>
+    <string name="no_lyrics">Nenhuma letra encontrada. Toque para buscar online.</string>
+</resources>
