@@ -118,15 +118,7 @@ fun PlayerScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(
-                        SurfaceVariantDark,
-                        BackgroundDark,
-                        BackgroundDark
-                    )
-                )
-            )
+            .background(BackgroundDark)
     ) {
         Column(
             modifier = Modifier
@@ -153,7 +145,7 @@ fun PlayerScreen(
                 }
 
                 Text(
-                    text = "Tocando Agora",
+                    text = "Tocando agora",
                     fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = TextSecondary
@@ -485,7 +477,7 @@ fun LyricsDisplayView(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Consultando base de dados pública de letras",
+                        text = "Procurando em bases públicas",
                         fontSize = 12.sp,
                         color = TextSecondary
                     )
@@ -506,7 +498,7 @@ fun LyricsDisplayView(
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "Nenhuma Letra Encontrada",
+                        text = "Letra não encontrada",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextPrimary
@@ -527,7 +519,7 @@ fun LyricsDisplayView(
                         ) {
                             Icon(Icons.Rounded.Search, contentDescription = null, tint = BackgroundDark, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Navegador Web", color = BackgroundDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text("Procurar na internet", color = BackgroundDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                         OutlinedButton(
                             onClick = onRetryClick,
@@ -535,7 +527,7 @@ fun LyricsDisplayView(
                         ) {
                             Icon(Icons.Rounded.Refresh, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Tentar de Novo", color = TextPrimary, fontSize = 12.sp)
+                            Text("Tentar de novo", color = TextPrimary, fontSize = 12.sp)
                         }
                     }
                 }
@@ -555,7 +547,7 @@ fun LyricsDisplayView(
                     )
                     Spacer(modifier = Modifier.height(10.dp))
                     Text(
-                        text = "Erro ao Buscar Letra",
+                        text = "Não foi possível buscar a letra",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                         color = ErrorRed
@@ -576,7 +568,7 @@ fun LyricsDisplayView(
                         ) {
                             Icon(Icons.Rounded.Refresh, contentDescription = null, tint = BackgroundDark, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Tentar Novamente", color = BackgroundDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text("Tentar de novo", color = BackgroundDark, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         }
                         OutlinedButton(
                             onClick = onSearchOnlineClick,
@@ -584,7 +576,7 @@ fun LyricsDisplayView(
                         ) {
                             Icon(Icons.Rounded.Search, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Buscar na Web", color = TextPrimary, fontSize = 12.sp)
+                            Text("Procurar na internet", color = TextPrimary, fontSize = 12.sp)
                         }
                     }
                 }

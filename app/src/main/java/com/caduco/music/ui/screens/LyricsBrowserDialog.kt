@@ -126,7 +126,7 @@ fun LyricsBrowserDialog(
                 ) {
                     Column {
                         Text(
-                            text = "Buscar Letra Online",
+                            text = "Buscar letra",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary
@@ -146,7 +146,7 @@ fun LyricsBrowserDialog(
                     }
                 }
 
-                // Tabs: Navegador Web / Colar Manual
+                // Tabs: Procurar na internet / Colar Manual
                 TabRow(
                     selectedTabIndex = selectedTab,
                     containerColor = SurfaceVariantDark,
@@ -161,13 +161,13 @@ fun LyricsBrowserDialog(
                     Tab(
                         selected = selectedTab == 0,
                         onClick = { selectedTab = 0 },
-                        text = { Text("Navegador Web", color = if (selectedTab == 0) PrimaryNeon else TextSecondary) },
+                        text = { Text("Procurar na internet", color = if (selectedTab == 0) PrimaryNeon else TextSecondary) },
                         icon = { Icon(Icons.Rounded.Language, contentDescription = null) }
                     )
                     Tab(
                         selected = selectedTab == 1,
                         onClick = { selectedTab = 1 },
-                        text = { Text("Colar / Editar", color = if (selectedTab == 1) PrimaryNeon else TextSecondary) },
+                        text = { Text("Colar letra", color = if (selectedTab == 1) PrimaryNeon else TextSecondary) },
                         icon = { Icon(Icons.Rounded.ContentPaste, contentDescription = null) }
                     )
                 }
@@ -214,7 +214,7 @@ fun LyricsBrowserDialog(
                                     },
                                     colors = ButtonDefaults.buttonColors(containerColor = PrimaryNeon)
                                 ) {
-                                    Text("Sim, Salvar Letra", color = BackgroundDark, fontWeight = FontWeight.Bold)
+                                    Text("Salvar letra", color = BackgroundDark, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -282,7 +282,7 @@ fun LyricsBrowserDialog(
                             ) {
                                 Icon(Icons.Rounded.Check, contentDescription = null, tint = BackgroundDark)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Salvar Letra", color = BackgroundDark, fontWeight = FontWeight.Bold)
+                                Text("Salvar letra", color = BackgroundDark, fontWeight = FontWeight.Bold)
                             }
                         }
                     }

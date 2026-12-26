@@ -19,6 +19,7 @@ import com.google.common.util.concurrent.MoreExecutors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -75,6 +76,7 @@ class MusicPlayerController(private val context: Context) {
             try {
                 mediaController = controllerFuture?.get()
                 setupPlayerListener()
+                restaurarReproducao()
             } catch (e: Exception) {
                 e.printStackTrace()
             }
@@ -107,10 +109,38 @@ class MusicPlayerController(private val context: Context) {
         })
     }
 
+    /** A música segue tocando com a tela fechada: ao reabrir, a tela volta a mostrar a fila e a faixa atual. */
+    private fun restaurarReproducao() {
+        val controller = mediaController ?: return
+        if (_currentTrack.value != null || controller.mediaItemCount == 0) return
+        val porId = _allTracks.value.associateBy { it.id.toString() }
+        val fila = (0 until controller.mediaItemCount).mapNotNull { porId[controller.getMediaItemAt(it).mediaId] }
+        val atual = porId[controller.currentMediaItem?.mediaId] ?: return
+        _queue.value = fila
+        _currentTrack.value = atual
+        _isPlaying.value = controller.isPlaying
+        _currentPosition.value = controller.currentPosition
+        _duration.value = atual.durationMs
+        _repeatMode.value = when (controller.repeatMode) {
+            Player.REPEAT_MODE_ALL -> RepeatMode.ALL
+            Player.REPEAT_MODE_ONE -> RepeatMode.ONE
+            else -> RepeatMode.OFF
+        }
+        loadLyricsForCurrentTrack(atual)
+    }
+
+    /** Solta a conexão com o serviço. A reprodução continua. */
+    fun liberar() {
+        scope.cancel()
+        controllerFuture?.let { MediaController.releaseFuture(it) }
+        mediaController = null
+    }
+
     fun loadLibrary() {
         scope.launch {
             val list = musicRepo.loadAllTracks()
             _allTracks.value = list
+            restaurarReproducao()
             lyricsSyncManager.initializeLibrary(list)
         }
     }

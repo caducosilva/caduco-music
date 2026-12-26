@@ -165,13 +165,13 @@ fun LyricsSyncDialog(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "Central de Letras",
+                                text = "Letras",
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
                             Text(
-                                text = "Download e sincronização em segundo plano",
+                                text = "Baixa a letra de todas as músicas",
                                 fontSize = 12.sp,
                                 color = TextSecondary
                             )
@@ -282,7 +282,7 @@ fun LyricsSyncDialog(
                         ) {
                             Icon(Icons.Rounded.Pause, contentDescription = null, tint = PrimaryNeon)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Pausar Download", color = PrimaryNeon, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text("Pausar", color = PrimaryNeon, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     } else {
                         Button(
@@ -293,7 +293,7 @@ fun LyricsSyncDialog(
                         ) {
                             Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = BackgroundDark)
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Baixar Todas as Letras", color = BackgroundDark, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text("Baixar todas", color = BackgroundDark, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     }
 
@@ -303,7 +303,7 @@ fun LyricsSyncDialog(
                     ) {
                         Icon(Icons.Rounded.Refresh, contentDescription = null, tint = TextPrimary)
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Forçar Busca", color = TextPrimary, fontSize = 12.sp)
+                        Text("Buscar de novo", color = TextPrimary, fontSize = 12.sp)
                     }
                 }
 
@@ -537,7 +537,7 @@ fun TrackLyricsRow(
                 IconButton(onClick = onSearchWebClick) {
                     Icon(
                         imageVector = Icons.Rounded.Language,
-                        contentDescription = "Buscar na Web",
+                        contentDescription = "Procurar na internet",
                         tint = PrimaryNeon,
                         modifier = Modifier.size(20.dp)
                     )
@@ -547,7 +547,7 @@ fun TrackLyricsRow(
                 IconButton(onClick = onDownloadClick) {
                     Icon(
                         imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "Tentar de Novo",
+                        contentDescription = "Tentar de novo",
                         tint = ErrorRed,
                         modifier = Modifier.size(20.dp)
                     )

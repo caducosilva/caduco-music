@@ -113,7 +113,7 @@ fun DlnaCastDialog(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "Transmitir para TV / DLNA",
+                            text = "Tocar na TV",
                             fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary

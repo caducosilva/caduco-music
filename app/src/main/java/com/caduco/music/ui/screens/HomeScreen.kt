@@ -177,17 +177,13 @@ fun HomeScreen(
                 }
             }
 
-            // Hero Button: "Tocar Tudo no Aleatório"
+            // Hero Button: "Tocar tudo"
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(
-                        Brush.horizontalGradient(
-                            colors = listOf(PrimaryNeon, SecondaryAccent)
-                        )
-                    )
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(PrimaryNeon)
                     .clickable {
                         controller.playAllShuffle(filteredTracks)
                     }
@@ -206,7 +202,7 @@ fun HomeScreen(
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = "Tocar Tudo no Aleatório",
+                        text = "Tocar tudo",
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         color = BackgroundDark

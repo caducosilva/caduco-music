@@ -84,7 +84,7 @@ fun QueueSheet(
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = "Fila de Reprodução (${queue.size})",
+                            text = "Fila (${queue.size})",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary

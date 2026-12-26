@@ -37,7 +37,7 @@ fun DeleteConfirmDialog(
         },
         title = {
             Text(
-                text = "Excluir Música?",
+                text = "Excluir música?",
                 fontWeight = FontWeight.Bold,
                 color = TextPrimary
             )

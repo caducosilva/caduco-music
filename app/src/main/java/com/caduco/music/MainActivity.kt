@@ -93,6 +93,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         dlnaManager.stopServer()
+        playerController.liberar()
         super.onDestroy()
     }
 }
